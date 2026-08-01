@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-ink-950 text-mist-100 font-sans antialiased;
+}
+
+/* Thin, dark scrollbars to match the console aesthetic */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: theme("colors.ink.900");
+}
+::-webkit-scrollbar-thumb {
+  background: theme("colors.ink.600");
+  border-radius: 6px;
+}
+
+/* Signature element: a slow amber scanline sweep on the auth screens,
+   evoking a phosphor CRT refresh. Respects reduced-motion. */
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+.scanline {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.scanline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 140px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(232, 163, 61, 0.06),
+    transparent
+  );
+  animation: scan 9s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanline::before {
+    animation: none;
+    display: none;
+  }
+}
