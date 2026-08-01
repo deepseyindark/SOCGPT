@@ -3,7 +3,7 @@
 A full-stack security operations platform that ingests raw security logs
 (Windows Event Logs, Sysmon, CloudTrail, Azure Activity Logs, and more),
 automatically detects threats, maps findings to MITRE ATT&CK, enriches
-them with live threat intelligence, and — starting in Phase 6 — lets an
+them with live threat intelligence, and starting in Phase 6, lets an
 analyst ask an LLM to explain what happened and what to do about it.
 
 Think of it as a scaled-down, from-scratch combination of a SIEM
@@ -193,11 +193,4 @@ The first AI layer. The plan:
 
 ---
 
-## Resume line
 
-> Built an AI-augmented security operations platform (FastAPI, React,
-> PostgreSQL, Redis) that ingests multi-format security logs, detects
-> threats via a custom rule engine, automatically maps findings to MITRE
-> ATT&CK, and enriches alerts with live threat intelligence from
-> VirusTotal/AbuseIPDB/Shodan/OTX — with an LLM-powered analyst assistant
-> layer in progress.
